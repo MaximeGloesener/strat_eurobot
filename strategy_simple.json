@@ -1,0 +1,100 @@
+{
+  "name": "simple_movement",
+  "initial_state": "start",
+  "states": [
+    {
+      "name": "start",
+      "actions": [
+        {
+          "function": "set_speed",
+          "params": {
+            "speed": 50.0
+          }
+        },
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              100,
+              200
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "grab",
+      "actions": [
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "grab"
+          }
+        },
+        {
+          "function": "wait",
+          "params": {
+            "seconds": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "return",
+      "actions": [
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "release"
+          }
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "actions": [
+        {
+          "function": "wait",
+          "params": {
+            "seconds": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "grab",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 5.0
+      }
+    },
+    {
+      "from": "grab",
+      "to": "return",
+      "event": "timer_elapsed",
+      "params": {
+        "seconds": 2.0
+      }
+    },
+    {
+      "from": "return",
+      "to": "end",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 5.0
+      }
+    }
+  ]
+}

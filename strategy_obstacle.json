@@ -1,0 +1,142 @@
+{
+  "name": "obstacle_avoidance",
+  "initial_state": "start",
+  "states": [
+    {
+      "name": "start",
+      "actions": [
+        {
+          "function": "set_speed",
+          "params": {
+            "speed": 30.0
+          }
+        },
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              200,
+              300
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "avoid",
+      "actions": [
+        {
+          "function": "rotate",
+          "params": {
+            "angle": 90.0
+          }
+        },
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              250,
+              300
+            ]
+          }
+        },
+        {
+          "function": "rotate",
+          "params": {
+            "angle": -90.0
+          }
+        },
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              200,
+              300
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "grab",
+      "actions": [
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "grab"
+          }
+        },
+        {
+          "function": "wait",
+          "params": {
+            "seconds": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "return",
+      "actions": [
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "release"
+          }
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "actions": []
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "avoid",
+      "event": "obstacle_found",
+      "params": {}
+    },
+    {
+      "from": "start",
+      "to": "grab",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 8.0
+      }
+    },
+    {
+      "from": "avoid",
+      "to": "grab",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 8.0
+      }
+    },
+    {
+      "from": "grab",
+      "to": "return",
+      "event": "timer_elapsed",
+      "params": {
+        "seconds": 2.0
+      }
+    },
+    {
+      "from": "return",
+      "to": "end",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 5.0
+      }
+    }
+  ]
+}

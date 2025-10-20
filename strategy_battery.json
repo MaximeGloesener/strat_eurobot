@@ -1,0 +1,110 @@
+{
+  "name": "battery_aware",
+  "initial_state": "start",
+  "states": [
+    {
+      "name": "start",
+      "actions": [
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              150,
+              150
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "work",
+      "actions": [
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "grab"
+          }
+        },
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              300,
+              200
+            ]
+          }
+        },
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "place"
+          }
+        }
+      ]
+    },
+    {
+      "name": "low_battery",
+      "actions": [
+        {
+          "function": "move_toward",
+          "params": {
+            "position": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "function": "perform_action",
+          "params": {
+            "action_name": "charge"
+          }
+        },
+        {
+          "function": "wait",
+          "params": {
+            "seconds": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "actions": []
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "work",
+      "event": "position_reached",
+      "params": {
+        "tolerance": 5.0
+      }
+    },
+    {
+      "from": "work",
+      "to": "low_battery",
+      "event": "battery_low",
+      "params": {
+        "threshold": 25.0
+      }
+    },
+    {
+      "from": "work",
+      "to": "end",
+      "event": "timer_elapsed",
+      "params": {
+        "seconds": 10.0
+      }
+    },
+    {
+      "from": "low_battery",
+      "to": "work",
+      "event": "timer_elapsed",
+      "params": {
+        "seconds": 5.0
+      }
+    }
+  ]
+}
